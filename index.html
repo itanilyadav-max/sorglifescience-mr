@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>SorgLifesciencelimited — MR App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --primary: #0A84FF;
+  --primary-dark: #0060D0;
+  --primary-light: #E8F4FF;
+  --success: #30D158;
+  --success-light: #E8FAF0;
+  --danger: #FF453A;
+  --danger-light: #FFF0EF;
+  --warning: #FFD60A;
+  --warning-light: #FFFBE6;
+  --orange: #FF9F0A;
+  --purple: #BF5AF2;
+  --bg: #F2F2F7;
+  --card: #FFFFFF;
+  --text: #1C1C1E;
+  --text-2: #3A3A3C;
+  --text-3: #636366;
+  --text-4: #8E8E93;
+  --border: #E5E5EA;
+  --nav-h: 72px;
+  --header-h: 60px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden;}
+
+/* HEADER */
+.app-header{height:var(--header-h);background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;position:relative;z-index:100;}
+.header-left{display:flex;align-items:center;gap:10px;}
+.header-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;}
+.header-greeting{display:flex;flex-direction:column;}
+.header-greeting .name{font-size:14px;font-weight:600;color:var(--text);line-height:1.2;}
+.header-greeting .role{font-size:11px;color:var(--text-4);font-weight:400;}
+.header-right{display:flex;align-items:center;gap:12px;}
+.header-btn{width:36px;height:36px;border-radius:50%;border:none;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:15px;cursor:pointer;position:relative;}
+.badge{position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid var(--card);}
+
+/* MAIN SCROLL */
+.main-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;}
+.page{display:none;padding:16px 16px calc(var(--nav-h) + 16px);}
+.page.active{display:block;}
+
+/* BOTTOM NAV */
+.bottom-nav{height:var(--nav-h);background:var(--card);border-top:1px solid var(--border);display:flex;align-items:stretch;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:none;padding:8px 4px;transition:all .2s;}
+.nav-item i{font-size:20px;color:var(--text-4);transition:all .2s;}
+.nav-item span{font-size:10px;font-weight:500;color:var(--text-4);transition:all .2s;}
+.nav-item.active i,.nav-item.active span{color:var(--primary);}
+.nav-item.active i{transform:translateY(-1px);}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);}
+.card-title{font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+
+/* STATUS BAR */
+.status-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-sm);margin-bottom:16px;}
+.status-bar.online{background:var(--success-light);}
+.status-bar.offline{background:var(--danger-light);}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.status-bar.online .status-dot{background:var(--success);}
+.status-bar.offline .status-dot{background:var(--danger);}
+.status-bar span{font-size:12px;font-weight:500;}
+.status-bar.online span{color:#1B8C45;}
+.status-bar.offline span{color:#C0392B;}
+
+/* HOME PAGE */
+.checkin-card{background:linear-gradient(135deg,#0A84FF,#0060D0);border-radius:var(--radius);padding:20px;margin-bottom:12px;color:#fff;box-shadow:0 4px 20px rgba(10,132,255,.3);}
+.checkin-card h2{font-size:18px;font-weight:700;margin-bottom:4px;}
+.checkin-card p{font-size:13px;opacity:.85;margin-bottom:18px;}
+.checkin-time{font-size:12px;opacity:.7;margin-top:8px;}
+.btn-checkin{width:100%;padding:14px;border-radius:var(--radius-sm);border:none;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;}
+.btn-checkin.start{background:#fff;color:var(--primary);}
+.btn-checkin.end{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.5);}
+.btn-checkin:active{transform:scale(.97);}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.stat-card{background:var(--card);border-radius:var(--radius-sm);padding:14px 10px;text-align:center;box-shadow:var(--shadow);}
+.stat-card .stat-val{font-size:24px;font-weight:700;color:var(--text);line-height:1;}
+.stat-card .stat-lbl{font-size:11px;color:var(--text-4);margin-top:4px;font-weight:500;}
+.stat-card .stat-icon{font-size:18px;margin-bottom:6px;}
+.stat-card.blue .stat-icon{color:var(--primary);}
+.stat-card.green .stat-icon{color:var(--success);}
+.stat-card.orange .stat-icon{color:var(--orange);}
+
+/* SECTION ROW */
+.section-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.section-title{font-size:15px;font-weight:600;color:var(--text);}
+.see-all{font-size:12px;color:var(--primary);font-weight:500;cursor:pointer;}
+
+/* QUICK ACTIONS */
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.qa-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.qa-label{font-size:10px;font-weight:500;color:var(--text-2);text-align:center;line-height:1.3;}
+.qa-item:active .qa-icon{transform:scale(.93);}
+
+/* VISIT LIST */
+.visit-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:var(--radius-sm);margin-bottom:8px;box-shadow:var(--shadow);}
+.visit-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.visit-info{flex:1;min-width:0;}
+.visit-name{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.visit-meta{font-size:12px;color:var(--text-4);margin-top:2px;}
+.visit-badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;flex-shrink:0;}
+.badge-done{background:var(--success-light);color:#1B8C45;}
+.badge-pending{background:var(--warning-light);color:#B8860B;}
+.badge-missed{background:var(--danger-light);color:#C0392B;}
+
+/* ALERTS */
+.alert-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:var(--radius-sm);margin-bottom:8px;}
+.alert-item.warn{background:var(--warning-light);border-left:3px solid var(--warning);}
+.alert-item.danger{background:var(--danger-light);border-left:3px solid var(--danger);}
+.alert-item.info{background:var(--primary-light);border-left:3px solid var(--primary);}
+.alert-item i{font-size:14px;margin-top:1px;flex-shrink:0;}
+.alert-item.warn i{color:#B8860B;}
+.alert-item.danger i{color:var(--danger);}
+.alert-item.info i{color:var(--primary);}
+.alert-text{font-size:12px;font-weight:500;color:var(--text-2);line-height:1.5;}
+
+/* ADD VISIT PAGE */
+.form-section{margin-bottom:16px;}
+.form-label{font-size:12px;font-weight:600;color:var(--text-3);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.3px;}
+.form-input,.form-select,.form-textarea{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Poppins',sans-serif;font-size:14px;color:var(--text);background:var(--card);outline:none;transition:border .2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--primary);}
+.form-textarea{resize:none;height:90px;}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238E8E93' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+
+.geofence-status{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);margin-bottom:16px;}
+.geofence-status.inside{background:var(--success-light);border-color:var(--success);}
+.geofence-status.outside{background:var(--danger-light);border-color:var(--danger);}
+.geofence-status.checking{background:var(--primary-light);border-color:var(--primary);}
+.geo-icon{font-size:18px;}
+.geofence-status.inside .geo-icon{color:var(--success);}
+.geofence-status.outside .geo-icon{color:var(--danger);}
+.geofence-status.checking .geo-icon{color:var(--primary);}
+.geo-text{flex:1;}
+.geo-title{font-size:13px;font-weight:600;}
+.geofence-status.inside .geo-title{color:#1B8C45;}
+.geofence-status.outside .geo-title{color:var(--danger);}
+.geofence-status.checking .geo-title{color:var(--primary);}
+.geo-sub{font-size:11px;color:var(--text-4);margin-top:1px;}
+
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.product-chip{padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-size:12px;font-weight:500;color:var(--text-2);cursor:pointer;transition:all .2s;text-align:center;}
+.product-chip.selected{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+.sample-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sample-name{flex:1;font-size:13px;font-weight:500;color:var(--text-2);}
+.qty-control{display:flex;align-items:center;gap:8px;}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;color:var(--text);}
+.qty-val{font-size:14px;font-weight:600;min-width:20px;text-align:center;}
+
+.pob-row{display:flex;align-items:center;gap:8px;}
+.pob-input{flex:1;}
+.pob-unit{font-size:13px;color:var(--text-3);white-space:nowrap;}
+
+.photo-upload{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:24px;text-align:center;cursor:pointer;transition:all .2s;}
+.photo-upload:active{background:var(--bg);}
+.photo-upload i{font-size:28px;color:var(--text-4);margin-bottom:8px;}
+.photo-upload p{font-size:13px;color:var(--text-4);}
+.photo-upload .uploaded{display:none;}
+
+/* BTN */
+.btn{padding:14px 20px;border-radius:var(--radius-sm);border:none;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;transition:all .2s;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:active{background:var(--primary-dark);}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btn:disabled{opacity:.5;pointer-events:none;}
+
+/* DWR PAGE */
+.calendar-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none;}
+.calendar-strip::-webkit-scrollbar{display:none;}
+.cal-day{min-width:48px;height:64px;border-radius:var(--radius-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border:1.5px solid var(--border);background:var(--card);transition:all .2s;}
+.cal-day .day-name{font-size:11px;color:var(--text-4);font-weight:500;}
+.cal-day .day-num{font-size:18px;font-weight:700;color:var(--text);}
+.cal-day .day-dot{width:5px;height:5px;border-radius:50%;background:transparent;}
+.cal-day.has-visits .day-dot{background:var(--success);}
+.cal-day.today{background:var(--primary);border-color:var(--primary);}
+.cal-day.today .day-name,.cal-day.today .day-num{color:#fff;}
+.cal-day.selected{border-color:var(--primary);}
+
+.dwr-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.dwr-stat{background:var(--card);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;box-shadow:var(--shadow);}
+.dwr-stat .val{font-size:20px;font-weight:700;color:var(--text);}
+.dwr-stat .lbl{font-size:10px;color:var(--text-4);font-weight:500;margin-top:2px;}
+
+.lock-notice{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--warning-light);border-radius:var(--radius-sm);margin-bottom:12px;border:1px solid var(--warning);}
+.lock-notice i{color:#B8860B;}
+.lock-notice span{font-size:12px;color:#B8860B;font-weight:500;}
+
+/* PLAN PAGE */
+.month-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.month-nav{display:flex;align-items:center;gap:12px;}
+.month-nav button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-2);}
+.month-title{font-size:16px;font-weight:700;color:var(--text);}
+.plan-status-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+.chip-pending{background:var(--warning-light);color:#B8860B;}
+.chip-approved{background:var(--success-light);color:#1B8C45;}
+.chip-rejected{background:var(--danger-light);color:var(--danger);}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px;}
+.cal-hdr{font-size:11px;font-weight:600;color:var(--text-4);text-align:center;padding:6px 0;}
+.cal-cell{height:48px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid transparent;position:relative;}
+.cal-cell .cn{font-size:13px;font-weight:600;}
+.cal-cell.empty{pointer-events:none;}
+.cal-cell.planned{background:var(--primary-light);border-color:var(--primary);}
+.cal-cell.planned .cn{color:var(--primary);}
+.cal-cell.actual{background:var(--success-light);border-color:var(--success);}
+.cal-cell.actual .cn{color:#1B8C45;}
+.cal-cell.missed{background:var(--danger-light);border-color:var(--danger);}
+.cal-cell.missed .cn{color:var(--danger);}
+.cal-cell.today-cell{background:var(--primary);border-color:var(--primary);}
+.cal-cell.today-cell .cn{color:#fff;}
+.cal-dot{font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90%;color:inherit;opacity:.8;}
+
+.plan-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3);}
+.legend-dot{width:10px;height:10px;border-radius:3px;}
+
+.deviation-bar{margin-bottom:16px;}
+.dev-label{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px;}
+.dev-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.dev-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--success),var(--primary));transition:width .5s ease;}
+
+/* EXPENSE PAGE */
+.expense-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.exp-card{background:var(--card);border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow);}
+.exp-card .amount{font-size:22px;font-weight:700;color:var(--text);}
+.exp-card .label{font-size:11px;color:var(--text-4);font-weight:500;margin-top:3px;}
+.exp-card .trend{font-size:11px;margin-top:4px;}
+.trend-up{color:var(--danger);}
+.trend-ok{color:var(--success);}
+
+.expense-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:var(--radius-sm);margin-bottom:8px;box-shadow:var(--shadow);}
+.exp-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.exp-info{flex:1;}
+.exp-title{font-size:14px;font-weight:600;color:var(--text);}
+.exp-date{font-size:12px;color:var(--text-4);margin-top:2px;}
+.exp-amount{font-size:15px;font-weight:700;color:var(--text);}
+.exp-status{font-size:11px;font-weight:500;margin-top:2px;text-align:right;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:flex-end;}
+.modal-overlay.active{display:flex;}
+.modal-sheet{background:var(--card);border-radius:24px 24px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:20px 16px calc(env(safe-area-inset-bottom,0px) + 20px);animation:slideUp .25s ease;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px;}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:16px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(var(--nav-h) + 16px);left:50%;transform:translateX(-50%) translateY(20px);background:#1C1C1E;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:500;z-index:2000;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;background:linear-gradient(160deg,#0A84FF 0%,#0060D0 50%,#003C8A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;z-index:9999;}
+.login-logo{width:80px;height:80px;background:rgba(255,255,255,.2);border-radius:24px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.login-logo i{font-size:36px;color:#fff;}
+.login-title{font-size:28px;font-weight:800;color:#fff;margin-bottom:6px;}
+.login-sub{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:36px;text-align:center;}
+.login-form{width:100%;max-width:360px;}
+.login-field{margin-bottom:12px;}
+.login-input{width:100%;padding:15px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;font-family:'Poppins',sans-serif;font-size:15px;outline:none;backdrop-filter:blur(10px);}
+.login-input::placeholder{color:rgba(255,255,255,.6);}
+.login-input:focus{border-color:rgba(255,255,255,.7);}
+.btn-login{width:100%;padding:15px;border-radius:14px;border:none;background:#fff;color:var(--primary);font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:all .2s;}
+.btn-login:active{transform:scale(.98);}
+.login-demo{margin-top:20px;text-align:center;font-size:12px;color:rgba(255,255,255,.6);}
+.login-demo span{color:rgba(255,255,255,.9);font-weight:600;cursor:pointer;text-decoration:underline;}
+
+/* SPINNER */
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-inline{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;}
+.empty-state i{font-size:48px;color:var(--border);margin-bottom:12px;}
+.empty-state p{font-size:14px;color:var(--text-4);}
+
+/* PROGRESS */
+.progress-row{margin-bottom:10px;}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;font-weight:500;margin-bottom:5px;}
+.progress-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;transition:width .6s ease;}
+
+/* CHIPS */
+.chip-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:12px;}
+.chip-row::-webkit-scrollbar{display:none;}
+.chip{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--text-3);transition:all .2s;}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* OFFLINE SYNC */
+.sync-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--warning-light);border-bottom:1px solid var(--warning);}
+.sync-bar i{color:#B8860B;font-size:12px;}
+.sync-bar span{font-size:11px;font-weight:600;color:#B8860B;flex:1;}
+.sync-btn{font-size:11px;font-weight:700;color:var(--primary);cursor:pointer;}
+.sync-bar{display:none;}
+.sync-bar.visible{display:flex;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-logo"><i class="fas fa-pills"></i></div>
+  <div class="login-title">SorgLifescience ltd</div>
+  <div class="login-sub">Medical Representative<br>Field Management System</div>
+  <div class="login-form">
+    <div class="login-field"><input class="login-input" id="li-email" type="email" placeholder="Email address" value="mr@pharmaforce.in"/></div>
+    <div class="login-field"><input class="login-input" id="li-pass" type="password" placeholder="Password" value="demo1234"/></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()"><span id="login-btn-text">Sign In</span></button>
+    <div class="login-demo">Demo: <span onclick="setDemo('mr')">MR Login</span> · <span onclick="setDemo('asm')">ASM Login</span></div>
+  </div>
+</div>
+
+<!-- SYNC BAR -->
+<div class="sync-bar" id="sync-bar">
+  <i class="fas fa-wifi-slash"></i>
+  <span>Offline — 3 records pending sync</span>
+  <span class="sync-btn" onclick="triggerSync()">Sync Now</span>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-avatar" id="hdr-avatar">MR</div>
+      <div class="header-greeting">
+        <div class="name" id="hdr-name">Rajesh Kumar</div>
+        <div class="role" id="hdr-role">MR · Mumbai Central</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" onclick="showNotifications()"><i class="fas fa-bell"></i><div class="badge"></div></button>
+      <button class="header-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="main-scroll" id="main-scroll">
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="status-bar online" id="gps-status">
+        <div class="status-dot"></div>
+        <span id="gps-status-text"><i class="fas fa-location-dot"></i>&nbsp; GPS Active · Mumbai, Maharashtra</span>
+      </div>
+
+      <!-- Check-in Card -->
+      <div class="checkin-card">
+        <h2 id="ci-title">Start Your Day</h2>
+        <p id="ci-sub">Tap to check-in and begin field work</p>
+        <button class="btn-checkin start" id="btn-checkin" onclick="toggleCheckin()">
+          <i class="fas fa-play-circle" id="ci-icon"></i>
+          <span id="ci-text">Check In</span>
+        </button>
+        <div class="checkin-time" id="ci-time"></div>
+      </div>
+
+      <!-- Today Stats -->
+      <div class="section-row"><div class="section-title">Today's Progress</div><div class="see-all">View DWR</div></div>
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="stat-icon"><i class="fas fa-stethoscope"></i></div><div class="stat-val" id="stat-calls">0</div><div class="stat-lbl">Calls</div></div>
+        <div class="stat-card green"><div class="stat-icon"><i class="fas fa-indian-rupee-sign"></i></div><div class="stat-val" id="stat-pob">₹0</div><div class="stat-lbl">POB (K)</div></div>
+        <div class="stat-card orange"><div class="stat-icon"><i class="fas fa-route"></i></div><div class="stat-val" id="stat-km">0</div><div class="stat-lbl">KM</div></div>
+      </div>
+
+      <!-- KPI Progress -->
+      <div class="card">
+        <div class="card-title">Monthly KPIs</div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Doctor Coverage</span><span style="color:var(--primary);font-weight:600">68%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:68%;background:var(--primary)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Tour Plan Adherence</span><span style="color:var(--success);font-weight:600">82%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:82%;background:var(--success)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>POB Achievement</span><span style="color:var(--orange);font-weight:600">55%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:55%;background:var(--orange)"></div></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-row"><div class="section-title">Quick Actions</div></div>
+      <div class="quick-actions">
+        <div class="qa-item" onclick="goTo('visits')">
+          <div class="qa-icon" style="background:#E8F4FF"><i class="fas fa-plus-circle" style="color:var(--primary)"></i></div>
+          <div class="qa-label">Add Visit</div>
+        </div>
+        <div class="qa-item" onclick="goTo('dwr')">
+          <div class="qa-icon" style="background:#E8FAF0"><i class="fas fa-clipboard-list" style="color:var(--success)"></i></div>
+          <div class="qa-label">My DWR</div>
+        </div>
+        <div class="qa-item" onclick="goTo('plan')">
+          <div class="qa-icon" style="background:#FFF5E6"><i class="fas fa-calendar-alt" style="color:var(--orange)"></i></div>
+          <div class="qa-label">Tour Plan</div>
+        </div>
+        <div class="qa-item" onclick="goTo('expense')">
+          <div class="qa-icon" style="background:#F5F0FF"><i class="fas fa-receipt" style="color:var(--purple)"></i></div>
+          <div class="qa-label">Expense</div>
+        </div>
+      </div>
+
+      <!-- Today's Visits -->
+      <div class="section-row">
+        <div class="section-title">Today's Visits</div>
+        <div class="see-all" onclick="goTo('visits')">+ Add</div>
+      </div>
+      <div id="today-visits-list">
+        <div class="visit-item">
+          <div class="visit-avatar" style="background:linear-gradient(135deg,#0A84FF,#6BB5FF)">DS</div>
+          <div class="visit-info"><div class="visit-name">Dr. Deepa Sharma</div><div class="visit-meta">Cardiologist · 10:30 AM · Cardiene 5mg, Atorva</div></div>
+          <div class="visit-badge badge-done">Done</div>
+        </div>
+        <div class="visit-item">
+          <div class="visit-avatar" style="background:linear-gradient(135deg,#30D158,#00A03A)">RV</div>
+          <div class="visit-info"><div class="visit-name">Dr. Rohit Verma</div><div class="visit-meta">Physician · 12:15 PM · Amlopres 5mg</div></div>
+          <div class="visit-badge badge-done">Done</div>
+        </div>
+        <div class="visit-item">
+          <div class="visit-avatar" style="background:linear-gradient(135deg,#FFD60A,#FF9F0A)">PK</div>
+          <div class="visit-info"><div class="visit-name">Dr. Priya Kulkarni</div><div class="visit-meta">Gynaecologist · Planned 3:00 PM</div></div>
+          <div class="visit-badge badge-pending">Pending</div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="section-row" style="margin-top:4px"><div class="section-title">Alerts</div></div>
+      <div class="alert-item warn"><i class="fas fa-exclamation-triangle"></i><div class="alert-text">Dr. Anand Mehta (A-Class) not visited for 22 days. Schedule a call this week.</div></div>
+      <div class="alert-item danger"><i class="fas fa-lock"></i><div class="alert-text">DWR locks at 9:00 PM. Complete your entries before then.</div></div>
+      <div class="alert-item info"><i class="fas fa-gift"></i><div class="alert-text">New product launch: <strong>Cardiene XR 10mg</strong> — samples available. See product master.</div></div>
+    </div>
+
+    <!-- ADD VISIT PAGE -->
+    <div class="page" id="page-visits">
+      <div class="section-row" style="margin-bottom:16px">
+        <div class="section-title" style="font-size:18px">Add Visit</div>
+        <div style="font-size:12px;color:var(--text-4)" id="visit-date-label"></div>
+      </div>
+
+      <!-- Geofence Status -->
+      <div class="geofence-status checking" id="geo-status">
+        <div class="geo-icon"><i class="fas fa-location-crosshairs fa-spin"></i></div>
+        <div class="geo-text">
+          <div class="geo-title">Checking Location…</div>
+          <div class="geo-sub">Please wait while GPS locates you</div>
+        </div>
+      </div>
+
+      <!-- Doctor Select -->
+      <div class="form-section">
+        <label class="form-label">Select Doctor / Chemist *</label>
+        <select class="form-select" id="visit-doctor" onchange="onDoctorSelect(this)">
+          <option value="">-- Select from master --</option>
+          <option value="d1" data-lat="19.0760" data-lng="72.8777" data-spec="Cardiologist" data-cat="A">Dr. Deepa Sharma — Cardiologist (A)</option>
+          <option value="d2" data-lat="19.0822" data-lng="72.8801" data-spec="Physician" data-cat="B">Dr. Rohit Verma — Physician (B)</option>
+          <option value="d3" data-lat="19.0740" data-lng="72.8760" data-spec="Gynaecologist" data-cat="A">Dr. Priya Kulkarni — Gynaecologist (A)</option>
+          <option value="d4" data-lat="19.0800" data-lng="72.8820" data-spec="Dermatologist" data-cat="B">Dr. Anand Mehta — Dermatologist (B)</option>
+          <option value="c1" data-lat="19.0790" data-lng="72.8810" data-spec="Chemist" data-cat="A">Apollo Pharmacy, Dadar</option>
+          <option value="c2" data-lat="19.0750" data-lng="72.8770" data-spec="Chemist" data-cat="B">MedPlus, Parel</option>
+        </select>
+      </div>
+
+      <!-- Call Type -->
+      <div class="form-section">
+        <label class="form-label">Call Type *</label>
+        <div class="chip-row">
+          <div class="chip active" onclick="selectChip(this,'call-type')">Regular</div>
+          <div class="chip" onclick="selectChip(this,'call-type')">Joint Work</div>
+          <div class="chip" onclick="selectChip(this,'call-type')">CME</div>
+          <div class="chip" onclick="selectChip(this,'call-type')">Launch</div>
+          <div class="chip" onclick="selectChip(this,'call-type')">Follow-up</div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="form-section">
+        <label class="form-label">Products Detailed</label>
+        <div class="products-grid" id="products-grid">
+          <div class="product-chip" onclick="toggleProduct(this)">Cardiene 5mg</div>
+          <div class="product-chip" onclick="toggleProduct(this)">Cardiene XR 10mg</div>
+          <div class="product-chip" onclick="toggleProduct(this)">Atorva 20mg</div>
+          <div class="product-chip" onclick="toggleProduct(this)">Amlopres 5mg</div>
+          <div class="product-chip" onclick="toggleProduct(this)">Telmace 40mg</div>
+          <div class="product-chip" onclick="toggleProduct(this)">Glimisave M2</div>
+        </div>
+      </div>
+
+      <!-- Samples -->
+      <div class="form-section">
+        <label class="form-label">Samples Issued</label>
+        <div id="samples-list">
+          <div class="sample-row"><span class="sample-name">Cardiene 5mg</span><div class="qty-control"><div class="qty-btn" onclick="adjQty('s1',-1)">−</div><div class="qty-val" id="s1-qty">0</div><div class="qty-btn" onclick="adjQty('s1',1)">+</div></div></div>
+          <div class="sample-row"><span class="sample-name">Atorva 20mg</span><div class="qty-control"><div class="qty-btn" onclick="adjQty('s2',-1)">−</div><div class="qty-val" id="s2-qty">0</div><div class="qty-btn" onclick="adjQty('s2',1)">+</div></div></div>
+          <div class="sample-row"><span class="sample-name">Amlopres 5mg</span><div class="qty-control"><div class="qty-btn" onclick="adjQty('s3',-1)">−</div><div class="qty-val" id="s3-qty">0</div><div class="qty-btn" onclick="adjQty('s3',1)">+</div></div></div>
+        </div>
+      </div>
+
+      <!-- POB -->
+      <div class="form-section">
+        <label class="form-label">Prescription / Order Booking (₹)</label>
+        <div class="pob-row"><input class="form-input pob-input" id="pob-amount" type="number" placeholder="0.00"/><span class="pob-unit">INR</span></div>
+      </div>
+
+      <!-- Outcome -->
+      <div class="form-section">
+        <label class="form-label">Call Outcome *</label>
+        <div class="chip-row">
+          <div class="chip active" onclick="selectChip(this,'outcome')">Positive</div>
+          <div class="chip" onclick="selectChip(this,'outcome')">Neutral</div>
+          <div class="chip" onclick="selectChip(this,'outcome')">Negative</div>
+          <div class="chip" onclick="selectChip(this,'outcome')">Follow-up Needed</div>
+        </div>
+      </div>
+
+      <!-- Remarks -->
+      <div class="form-section">
+        <label class="form-label">Remarks</label>
+        <textarea class="form-textarea" id="visit-remarks" placeholder="Doctor's feedback, prescription intent, competitor mentions…"></textarea>
+      </div>
+
+      <!-- Photo -->
+      <div class="form-section">
+        <label class="form-label">Visit Proof (Photo)</label>
+        <div class="photo-upload" id="photo-upload" onclick="triggerPhoto()">
+          <div id="photo-placeholder"><i class="fas fa-camera"></i><p>Tap to capture geo-tagged photo</p></div>
+          <div class="uploaded" id="photo-preview"></div>
+        </div>
+        <input type="file" id="photo-file" accept="image/*" capture="environment" style="display:none" onchange="photoChosen(this)"/>
+      </div>
+
+      <button class="btn btn-primary" id="btn-submit-visit" onclick="submitVisit()"><i class="fas fa-check-circle"></i> Submit Visit</button>
+      <div style="height:8px"></div>
+    </div>
+
+    <!-- DWR PAGE -->
+    <div class="page" id="page-dwr">
+      <div class="section-title" style="font-size:18px;margin-bottom:16px">Daily Work Record</div>
+
+      <!-- Calendar Strip -->
+      <div class="calendar-strip" id="calendar-strip"></div>
+
+      <!-- Lock Notice -->
+      <div class="lock-notice" id="lock-notice" style="display:none">
+        <i class="fas fa-lock"></i>
+        <span>DWR locked for this date. Editing not permitted after 9:00 PM IST.</span>
+      </div>
+
+      <!-- Day Summary -->
+      <div class="dwr-summary">
+        <div class="dwr-stat"><div class="val" id="dwr-calls">4</div><div class="lbl">Calls</div></div>
+        <div class="dwr-stat"><div class="val" id="dwr-pob">42K</div><div class="lbl">POB</div></div>
+        <div class="dwr-stat"><div class="val" id="dwr-km">38</div><div class="lbl">KM</div></div>
+        <div class="dwr-stat"><div class="val" id="dwr-hrs">7.5</div><div class="lbl">Hrs</div></div>
+      </div>
+
+      <!-- Check-in/out row -->
+      <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px">
+        <div style="text-align:center"><div style="font-size:11px;color:var(--text-4);font-weight:600;margin-bottom:4px;">CHECK IN</div><div style="font-size:20px;font-weight:700;color:var(--success)" id="dwr-ci">08:42 AM</div><div style="font-size:10px;color:var(--text-4)">GPS Verified</div></div>
+        <div style="text-align:center"><div style="font-size:11px;color:var(--text-4);font-weight:600;margin-bottom:4px;">CHECK OUT</div><div style="font-size:20px;font-weight:700;color:var(--danger)" id="dwr-co">—</div><div style="font-size:10px;color:var(--text-4)">Pending</div></div>
+      </div>
+
+      <!-- Visit entries -->
+      <div class="section-row"><div class="section-title">Visit Entries</div><button class="see-all" onclick="goTo('visits')">+ Add</button></div>
+      <div id="dwr-visit-list">
+        <div class="visit-item">
+          <div class="visit-avatar" style="background:linear-gradient(135deg,#0A84FF,#6BB5FF)">DS</div>
+          <div class="visit-info">
+            <div class="visit-name">Dr. Deepa Sharma</div>
+            <div class="visit-meta">10:30–11:10 AM · Cardiene, Atorva · POB ₹15K · Positive</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <div class="visit-badge badge-done">Done</div>
+            <i class="fas fa-location-dot" style="font-size:12px;color:var(--success)"></i>
+          </div>
+        </div>
+        <div class="visit-item">
+          <div class="visit-avatar" style="background:linear-gradient(135deg,#30D158,#00A03A)">RV</div>
+          <div class="visit-info">
+            <div class="visit-name">Dr. Rohit Verma</div>
+            <div class="visit-meta">12:15–12:50 PM · Amlopres 5mg · POB ₹8K · Positive</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <div class="visit-badge badge-done">Done</div>
+            <i class="fas fa-location-dot" style="font-size:12px;color:var(--success)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOUR PLAN PAGE -->
+    <div class="page" id="page-plan">
+      <div class="month-header">
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+          <div class="month-title" id="month-title">May 2026</div>
+          <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="plan-status-chip chip-approved" id="plan-status-chip">Approved</div>
+      </div>
+
+      <!-- Deviation -->
+      <div class="deviation-bar">
+        <div class="dev-label"><span>Plan vs Actual Adherence</span><span style="color:var(--success);font-weight:700">82%</span></div>
+        <div class="dev-track"><div class="dev-fill" id="dev-fill" style="width:82%"></div></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="plan-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--primary-light);border:1px solid var(--primary)"></div>Planned</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--success-light);border:1px solid var(--success)"></div>Visited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--danger-light);border:1px solid var(--danger)"></div>Missed</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--primary);border:1px solid var(--primary)"></div>Today</div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="card" style="padding:12px">
+        <div class="cal-grid" id="plan-cal-grid">
+          <div class="cal-hdr">S</div><div class="cal-hdr">M</div><div class="cal-hdr">T</div><div class="cal-hdr">W</div><div class="cal-hdr">T</div><div class="cal-hdr">F</div><div class="cal-hdr">S</div>
+        </div>
+      </div>
+
+      <!-- Doctor plan list -->
+      <div class="section-title" style="margin-bottom:12px">This Week's Plan</div>
+      <div class="visit-item">
+        <div class="visit-avatar" style="background:linear-gradient(135deg,#0A84FF,#6BB5FF)">DS</div>
+        <div class="visit-info"><div class="visit-name">Dr. Deepa Sharma</div><div class="visit-meta">Mon · Cardiologist · A-Class</div></div>
+        <div class="visit-badge badge-done">Done</div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-avatar" style="background:linear-gradient(135deg,#30D158,#00A03A)">PK</div>
+        <div class="visit-info"><div class="visit-name">Dr. Priya Kulkarni</div><div class="visit-meta">Tue · Gynaecologist · A-Class</div></div>
+        <div class="visit-badge badge-pending">Scheduled</div>
+      </div>
+      <div class="visit-item">
+        <div class="visit-avatar" style="background:linear-gradient(135deg,#FF453A,#FF6B6B)">AM</div>
+        <div class="visit-info"><div class="visit-name">Dr. Anand Mehta</div><div class="visit-meta">Wed · Dermatologist · B-Class · ⚠ 22 days gap</div></div>
+        <div class="visit-badge badge-missed">Missed</div>
+      </div>
+
+      <div style="height:16px"></div>
+      <button class="btn btn-primary" onclick="submitTourPlan()"><i class="fas fa-paper-plane"></i> Submit Tour Plan</button>
+      <div style="height:8px"></div>
+    </div>
+
+    <!-- EXPENSE PAGE -->
+    <div class="page" id="page-expense">
+      <div class="section-row" style="margin-bottom:16px"><div class="section-title" style="font-size:18px">Expense Management</div></div>
+
+      <div class="expense-summary">
+        <div class="exp-card"><div class="amount">₹4,820</div><div class="label">This Month</div><div class="trend trend-up"><i class="fas fa-arrow-up"></i> 12% vs last month</div></div>
+        <div class="exp-card"><div class="amount">₹2,100</div><div class="label">Approved</div><div class="trend trend-ok"><i class="fas fa-check-circle"></i> ₹2,720 pending</div></div>
+      </div>
+
+      <div class="section-row"><div class="section-title">Recent Expenses</div><button class="see-all" onclick="openExpenseModal()">+ Add</button></div>
+
+      <div class="expense-item">
+        <div class="exp-icon" style="background:#E8F4FF"><i class="fas fa-gas-pump" style="color:var(--primary)"></i></div>
+        <div class="exp-info"><div class="exp-title">Travel — 42 KM</div><div class="exp-date">Today · GPS Auto-calc</div></div>
+        <div><div class="exp-amount">₹630</div><div class="exp-status" style="color:var(--warning)">Pending</div></div>
+      </div>
+      <div class="expense-item">
+        <div class="exp-icon" style="background:#FFF5E6"><i class="fas fa-utensils" style="color:var(--orange)"></i></div>
+        <div class="exp-info"><div class="exp-title">Lunch — Doctor Meeting</div><div class="exp-date">Yesterday</div></div>
+        <div><div class="exp-amount">₹850</div><div class="exp-status" style="color:var(--success)">Approved</div></div>
+      </div>
+      <div class="expense-item">
+        <div class="exp-icon" style="background:#E8FAF0"><i class="fas fa-train" style="color:var(--success)"></i></div>
+        <div class="exp-info"><div class="exp-title">Train Ticket — Dadar–Andheri</div><div class="exp-date">23 May</div></div>
+        <div><div class="exp-amount">₹45</div><div class="exp-status" style="color:var(--success)">Approved</div></div>
+      </div>
+
+      <div style="height:8px"></div>
+      <button class="btn btn-outline" onclick="openExpenseModal()"><i class="fas fa-plus"></i> Add New Expense</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home',this)"><i class="fas fa-home"></i><span>Home</span></button>
+    <button class="nav-item" data-tab="visits" onclick="switchTab('visits',this)"><i class="fas fa-stethoscope"></i><span>Visits</span></button>
+    <button class="nav-item" data-tab="dwr" onclick="switchTab('dwr',this)"><i class="fas fa-clipboard-list"></i><span>DWR</span></button>
+    <button class="nav-item" data-tab="plan" onclick="switchTab('plan',this)"><i class="fas fa-calendar-alt"></i><span>Plan</span></button>
+    <button class="nav-item" data-tab="expense" onclick="switchTab('expense',this)"><i class="fas fa-receipt"></i><span>Expense</span></button>
+  </nav>
+</div>
+
+<!-- NOTIFICATIONS MODAL -->
+<div class="modal-overlay" id="notif-modal" onclick="closeModal('notif-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Notifications</div>
+    <div class="alert-item warn"><i class="fas fa-user-clock"></i><div class="alert-text"><strong>Tour Plan Due:</strong> Submit June 2026 tour plan by 28 May for manager approval.</div></div>
+    <div class="alert-item danger"><i class="fas fa-exclamation-circle"></i><div class="alert-text"><strong>Missed Doctor:</strong> Dr. Anand Mehta (A-Class) — 22 days since last visit. Priority call needed.</div></div>
+    <div class="alert-item info"><i class="fas fa-gift"></i><div class="alert-text"><strong>New Scheme:</strong> Cardiene XR — Buy 5 strip get 1 free scheme active from 1 June.</div></div>
+    <div class="alert-item info"><i class="fas fa-check-circle"></i><div class="alert-text"><strong>Expense Approved:</strong> ₹850 lunch expense approved by ASM Vikram Singh.</div></div>
+  </div>
+</div>
+
+<!-- ADD EXPENSE MODAL -->
+<div class="modal-overlay" id="expense-modal" onclick="closeModal('expense-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Expense</div>
+    <div class="form-section">
+      <label class="form-label">Expense Type</label>
+      <select class="form-select">
+        <option>Travel (KM)</option>
+        <option>Food/Meal</option>
+        <option>Accommodation</option>
+        <option>Train/Bus Ticket</option>
+        <option>Doctor Visit Gift</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-section">
+      <label class="form-label">Amount (₹)</label>
+      <input class="form-input" type="number" placeholder="0.00"/>
+    </div>
+    <div class="form-section">
+      <label class="form-label">Description</label>
+      <input class="form-input" type="text" placeholder="Brief description"/>
+    </div>
+    <div class="form-section">
+      <label class="form-label">Bill / Receipt</label>
+      <div class="photo-upload" onclick="document.getElementById('exp-photo').click()">
+        <i class="fas fa-file-invoice"></i>
+        <p>Tap to upload bill photo</p>
+      </div>
+      <input type="file" id="exp-photo" style="display:none" accept="image/*"/>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('expense-modal');showToast('Expense submitted for approval')"><i class="fas fa-paper-plane"></i> Submit for Approval</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// ── FIREBASE CONFIG ──────────────────────────────────────────────────────────
+// Replace with your actual Firebase project config
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+import { getDatabase, ref, set, get, push, onValue, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let app, auth, db;
+let currentUser = null;
+let checkedIn = false;
+let checkInTime = null;
+let watchId = null;
+let currentLat = null, currentLng = null;
+const GEOFENCE_RADIUS = 100; // meters
+
+// ── DEMO MODE (works without real Firebase) ───────────────────────────────────
+const DEMO_MODE = true; // set false when you have real Firebase config
+
+function initFirebase() {
+  if (!DEMO_MODE) {
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getDatabase(app);
+      onAuthStateChanged(auth, user => {
+        if (user) { currentUser = user; showApp(user); }
+        else { showLogin(); }
+      });
+    } catch(e) { console.warn('Firebase init failed, using demo mode:', e); }
+  }
+}
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────────
+window.setDemo = (role) => {
+  if (role === 'mr') { document.getElementById('li-email').value = 'mr@pharmaforce.in'; }
+  else { document.getElementById('li-email').value = 'asm@pharmaforce.in'; }
+  document.getElementById('li-pass').value = 'demo1234';
+};
+
+window.doLogin = async () => {
+  const email = document.getElementById('li-email').value.trim();
+  const pass = document.getElementById('li-pass').value;
+  const btnText = document.getElementById('login-btn-text');
+  if (!email || !pass) { showToast('Please enter email and password'); return; }
+  btnText.innerHTML = '<div class="spinner"></div>';
+  await new Promise(r => setTimeout(r, 1200)); // simulate
+  if (DEMO_MODE) {
+    const demoUser = {
+      uid: 'demo-mr-001',
+      email,
+      displayName: email.includes('asm') ? 'Vikram Singh' : 'Rajesh Kumar',
+      role: email.includes('asm') ? 'ASM' : 'MR',
+      hq: 'Mumbai Central'
+    };
+    showApp(demoUser);
+  } else {
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      showApp(cred.user);
+    } catch(e) { showToast('Login failed: ' + e.message); btnText.textContent = 'Sign In'; }
+  }
+};
+
+window.doLogout = () => {
+  if (!DEMO_MODE && auth) signOut(auth);
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  showToast('Logged out successfully');
+};
+
+function showApp(user) {
+  currentUser = user;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  const name = user.displayName || user.email?.split('@')[0] || 'MR';
+  const role = user.role || 'MR';
+  document.getElementById('hdr-name').textContent = name;
+  document.getElementById('hdr-role').textContent = `${role} · Mumbai Central`;
+  document.getElementById('hdr-avatar').textContent = name.slice(0,2).toUpperCase();
+  document.getElementById('visit-date-label').textContent = new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  initGPS();
+  buildCalendarStrip();
+  buildPlanCalendar();
+}
+
+function showLogin() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+// ── GPS ───────────────────────────────────────────────────────────────────────
+function initGPS() {
+  if (!navigator.geolocation) { updateGPSStatus(false, 'GPS not available'); return; }
+  watchId = navigator.geolocation.watchPosition(
+    pos => {
+      currentLat = pos.coords.latitude;
+      currentLng = pos.coords.longitude;
+      updateGPSStatus(true, `GPS Active · Accuracy: ±${Math.round(pos.coords.accuracy)}m`);
+      if (DEMO_MODE) { currentLat = 19.0760; currentLng = 72.8777; } // Mumbai demo coords
+      updateLiveLocation();
+    },
+    err => updateGPSStatus(false, 'GPS unavailable — enable location'),
+    { enableHighAccuracy: true, maximumAge: 30000, timeout: 10000 }
+  );
+  // Demo fallback
+  if (DEMO_MODE) { currentLat = 19.0760; currentLng = 72.8777; updateGPSStatus(true, 'GPS Active · Mumbai, Maharashtra'); }
+}
+
+function updateGPSStatus(ok, msg) {
+  const el = document.getElementById('gps-status');
+  const txt = document.getElementById('gps-status-text');
+  el.className = 'status-bar ' + (ok ? 'online' : 'offline');
+  txt.innerHTML = `<i class="fas fa-${ok ? 'location-dot' : 'location-xmark'}"></i>&nbsp; ${msg}`;
+}
+
+function updateLiveLocation() {
+  if (!DEMO_MODE || !db) return;
+  if (currentUser && currentLat) {
+    const lref = ref(db, `pharma-force/liveLocation/${currentUser.uid}`);
+    set(lref, { lat: currentLat, lng: currentLng, timestamp: serverTimestamp(), onDuty: checkedIn });
+  }
+}
+
+// ── CHECK IN / OUT ────────────────────────────────────────────────────────────
+window.toggleCheckin = () => {
+  if (!checkedIn) {
+    if (!currentLat) { showToast('GPS not ready. Please wait…'); return; }
+    checkedIn = true;
+    checkInTime = new Date();
+    document.getElementById('ci-title').textContent = 'Day in Progress';
+    document.getElementById('ci-sub').textContent = `Checked in at ${checkInTime.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}`;
+    document.getElementById('ci-icon').className = 'fas fa-stop-circle';
+    document.getElementById('ci-text').textContent = 'Check Out';
+    document.getElementById('btn-checkin').className = 'btn-checkin end';
+    document.getElementById('ci-time').textContent = `Work started: ${checkInTime.toLocaleTimeString('en-IN')}`;
+    document.getElementById('dwr-ci').textContent = checkInTime.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    saveCheckIn();
+    showToast('Checked in successfully ✓');
+  } else {
+    const now = new Date();
+    checkedIn = false;
+    document.getElementById('ci-title').textContent = 'Day Complete';
+    document.getElementById('ci-sub').textContent = `Checked out at ${now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}`;
+    document.getElementById('ci-icon').className = 'fas fa-moon';
+    document.getElementById('ci-text').textContent = 'Check In Again';
+    document.getElementById('btn-checkin').className = 'btn-checkin start';
+    document.getElementById('dwr-co').textContent = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    showToast('Checked out. Good work today! 🌟');
+  }
+};
+
+function saveCheckIn() {
+  if (DEMO_MODE || !db) return;
+  const today = todayStr();
+  set(ref(db, `pharma-force/dwr/${today}/${currentUser.uid}/checkIn`), {
+    time: checkInTime.toISOString(), lat: currentLat, lng: currentLng, timestamp: serverTimestamp()
+  });
+}
+
+// ── GEOFENCE ──────────────────────────────────────────────────────────────────
+function haversineDistance(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+window.onDoctorSelect = (sel) => {
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt.value) return;
+  const docLat = parseFloat(opt.dataset.lat);
+  const docLng = parseFloat(opt.dataset.lng);
+  checkGeofence(docLat, docLng);
+};
+
+function checkGeofence(docLat, docLng) {
+  const el = document.getElementById('geo-status');
+  el.className = 'geofence-status checking';
+  el.innerHTML = `<div class="geo-icon"><i class="fas fa-location-crosshairs fa-spin"></i></div><div class="geo-text"><div class="geo-title">Checking Location…</div><div class="geo-sub">Comparing with doctor coordinates</div></div>`;
+  setTimeout(() => {
+    if (!currentLat) {
+      el.className = 'geofence-status outside';
+      el.innerHTML = `<div class="geo-icon"><i class="fas fa-triangle-exclamation"></i></div><div class="geo-text"><div class="geo-title">GPS Unavailable</div><div class="geo-sub">Enable location to verify visit</div></div>`;
+      return;
+    }
+    const dist = DEMO_MODE ? Math.floor(Math.random()*150) : haversineDistance(currentLat, currentLng, docLat, docLng);
+    const inside = dist <= GEOFENCE_RADIUS;
+    el.className = 'geofence-status ' + (inside ? 'inside' : 'outside');
+    el.innerHTML = `<div class="geo-icon"><i class="fas fa-${inside ? 'circle-check' : 'circle-xmark'}"></i></div>
+      <div class="geo-text">
+        <div class="geo-title">${inside ? '✓ Inside Geofence' : '✗ Outside Geofence'}</div>
+        <div class="geo-sub">${Math.round(dist)}m from doctor · ${inside ? 'Visit allowed' : 'Move closer to mark visit'}</div>
+      </div>`;
+    document.getElementById('btn-submit-visit').disabled = !inside;
+  }, 1200);
+}
+
+// ── VISIT SUBMISSION ──────────────────────────────────────────────────────────
+window.submitVisit = async () => {
+  const doc = document.getElementById('visit-doctor').value;
+  if (!doc) { showToast('Please select a doctor/chemist'); return; }
+  const btn = document.getElementById('btn-submit-visit');
+  btn.innerHTML = '<div class="spin-inline"></div> Saving…';
+  btn.disabled = true;
+  const selectedProducts = [...document.querySelectorAll('.product-chip.selected')].map(c => c.textContent);
+  const visitData = {
+    doctorId: doc,
+    timeIn: new Date().toISOString(),
+    lat: currentLat, lng: currentLng,
+    geofenceStatus: 'inside',
+    productsDetailed: selectedProducts,
+    samples: { s1: parseInt(document.getElementById('s1-qty').textContent)||0, s2: parseInt(document.getElementById('s2-qty').textContent)||0 },
+    pob: parseFloat(document.getElementById('pob-amount').value)||0,
+    outcome: document.querySelector('[data-group="outcome"].chip.active')?.textContent || 'Positive',
+    remarks: document.getElementById('visit-remarks').value,
+    submittedAt: new Date().toISOString()
+  };
+  await new Promise(r => setTimeout(r, 800));
+  if (!DEMO_MODE && db) {
+    const today = todayStr();
+    await push(ref(db, `pharma-force/dwr/${today}/${currentUser.uid}/visits`), visitData);
+    const calls = parseInt(document.getElementById('stat-calls').textContent)||0;
+    document.getElementById('stat-calls').textContent = calls + 1;
+  } else {
+    const calls = parseInt(document.getElementById('stat-calls').textContent)||0;
+    document.getElementById('stat-calls').textContent = calls + 1;
+    const pob = parseFloat(document.getElementById('pob-amount').value)||0;
+    document.getElementById('stat-pob').textContent = `₹${Math.round((parseFloat(document.getElementById('stat-pob').textContent.replace('₹',''))||0)+pob/1000)}`;
+  }
+  btn.innerHTML = '<i class="fas fa-check-circle"></i> Submit Visit';
+  btn.disabled = false;
+  document.getElementById('visit-doctor').value = '';
+  document.getElementById('pob-amount').value = '';
+  document.getElementById('visit-remarks').value = '';
+  document.querySelectorAll('.product-chip.selected').forEach(c => c.classList.remove('selected'));
+  ['s1','s2','s3'].forEach(id => document.getElementById(id+'-qty').textContent = '0');
+  document.getElementById('geo-status').className = 'geofence-status checking';
+  document.getElementById('geo-status').innerHTML = `<div class="geo-icon"><i class="fas fa-location-crosshairs"></i></div><div class="geo-text"><div class="geo-title">Select a doctor to check geofence</div><div class="geo-sub">Visit proof required</div></div>`;
+  showToast('Visit submitted successfully ✓');
+  switchTab('home', document.querySelector('[data-tab="home"]'));
+};
+
+window.submitTourPlan = () => {
+  document.getElementById('plan-status-chip').className = 'plan-status-chip chip-pending';
+  document.getElementById('plan-status-chip').textContent = 'Pending Approval';
+  showToast('Tour plan submitted for approval');
+};
+
+// ── UI HELPERS ────────────────────────────────────────────────────────────────
+window.switchTab = (tab, el) => {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const pg = document.getElementById('page-' + tab);
+  if (pg) { pg.classList.add('active'); document.getElementById('main-scroll').scrollTop = 0; }
+};
+
+window.goTo = (tab) => {
+  const navItem = document.querySelector(`[data-tab="${tab}"]`);
+  if (navItem) switchTab(tab, navItem);
+};
+
+window.toggleProduct = (el) => el.classList.toggle('selected');
+
+window.selectChip = (el, group) => {
+  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  el.setAttribute('data-group', group);
+};
+
+window.adjQty = (id, delta) => {
+  const el = document.getElementById(id + '-qty');
+  const val = Math.max(0, (parseInt(el.textContent)||0) + delta);
+  el.textContent = val;
+};
+
+window.triggerPhoto = () => document.getElementById('photo-file').click();
+
+window.photoChosen = (input) => {
+  if (input.files[0]) {
+    document.getElementById('photo-placeholder').style.display = 'none';
+    document.getElementById('photo-preview').style.display = 'block';
+    document.getElementById('photo-preview').innerHTML = `<i class="fas fa-check-circle" style="font-size:32px;color:var(--success);display:block;margin-bottom:8px;"></i><p style="font-size:13px;color:var(--success);font-weight:600">${input.files[0].name}</p>`;
+  }
+};
+
+window.showNotifications = () => openModal('notif-modal');
+window.openExpenseModal = () => openModal('expense-modal');
+
+window.openModal = (id) => { document.getElementById(id).classList.add('active'); };
+window.closeModal = (id) => { document.getElementById(id).classList.remove('active'); };
+
+window.showToast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+};
+
+window.triggerSync = () => {
+  document.getElementById('sync-bar').classList.remove('visible');
+  showToast('Syncing records…');
+};
+
+// ── CALENDAR STRIP ─────────────────────────────────────────────────────────────
+function buildCalendarStrip() {
+  const strip = document.getElementById('calendar-strip');
+  strip.innerHTML = '';
+  const today = new Date();
+  for (let i = -10; i <= 0; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const isToday = i === 0;
+    const hasVisits = [0, -1, -2, -4, -6].includes(i);
+    const div = document.createElement('div');
+    div.className = `cal-day${isToday ? ' today' : ''}${hasVisits ? ' has-visits' : ''}`;
+    div.innerHTML = `<span class="day-name">${d.toLocaleDateString('en',{weekday:'short'}).slice(0,3)}</span><span class="day-num">${d.getDate()}</span><div class="day-dot"></div>`;
+    div.onclick = () => {
+      document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+      div.classList.add('selected');
+    };
+    strip.appendChild(div);
+  }
+  strip.scrollLeft = strip.scrollWidth;
+}
+
+// ── PLAN CALENDAR ──────────────────────────────────────────────────────────────
+let planMonth = new Date();
+
+function buildPlanCalendar() {
+  const grid = document.getElementById('plan-cal-grid');
+  const existing = grid.querySelectorAll('.cal-cell,.cal-hdr');
+  // keep headers (first 7 children), remove cells
+  const cells = grid.querySelectorAll('.cal-cell');
+  cells.forEach(c => c.remove());
+
+  const y = planMonth.getFullYear(), m = planMonth.getMonth();
+  document.getElementById('month-title').textContent = planMonth.toLocaleDateString('en',{month:'long',year:'numeric'});
+
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m+1, 0).getDate();
+  const today = new Date();
+  // Planned days (demo)
+  const planned = [1,3,5,8,10,12,15,17,19,22,24,26,29];
+  const visited = [1,3,5,8,10,12,15,17];
+  const missed = [19];
+
+  for (let i = 0; i < first; i++) {
+    const e = document.createElement('div'); e.className = 'cal-cell empty'; grid.appendChild(e);
+  }
+  for (let d = 1; d <= days; d++) {
+    const cell = document.createElement('div');
+    const isToday = (y === today.getFullYear() && m === today.getMonth() && d === today.getDate());
+    let cls = 'cal-cell';
+    if (isToday) cls += ' today-cell';
+    else if (missed.includes(d)) cls += ' missed';
+    else if (visited.includes(d)) cls += ' actual';
+    else if (planned.includes(d)) cls += ' planned';
+    cell.className = cls;
+    cell.innerHTML = `<div class="cn">${d}</div>`;
+    if (planned.includes(d) && !isToday) {
+      const labels = ['DS','RV','PK','AM','AP'];
+      cell.innerHTML += `<div class="cal-dot">${labels[d%5]}</div>`;
+    }
+    cell.onclick = () => showToast(`Day ${d}: ${visited.includes(d) ? '3 visits done' : planned.includes(d) ? 'Planned' : 'No plan'}`);
+    grid.appendChild(cell);
+  }
+}
+
+window.changeMonth = (delta) => {
+  planMonth = new Date(planMonth.getFullYear(), planMonth.getMonth() + delta, 1);
+  buildPlanCalendar();
+};
+
+// ── UTILS ──────────────────────────────────────────────────────────────────────
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+initFirebase();
+
+// Check online status
+window.addEventListener('offline', () => document.getElementById('sync-bar').classList.add('visible'));
+window.addEventListener('online', () => { document.getElementById('sync-bar').classList.remove('visible'); showToast('Back online — syncing…'); });
+</script>
+</body>
+</html>
